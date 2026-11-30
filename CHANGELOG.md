@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update `github.com/open-policy-agent/opa` to v1.20.2 to fix CVE-2026-137570, and `github.com/tektoncd/chains` to v0.26.0, which no longer pulls in `github.com/go-jose/go-jose/v3` (CVE-2026-116585, CVE-2026-116586). Drop the `go-jose/v3` replace pin.
 - Migrate chart metadata annotations to OCI-compatible format.
 - Build the binary only once in CI and copy it into the image instead of rebuilding inside the Dockerfile.
 - Update `github.com/onsi/ginkgo/v2` to v2.32.1 and the k8s modules to v0.36.3.
