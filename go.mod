@@ -327,7 +327,7 @@ replace github.com/sigstore/sigstore-go => github.com/sigstore/sigstore-go v1.4.
 
 replace github.com/sigstore/timestamp-authority/v2 => github.com/sigstore/timestamp-authority/v2 v2.2.2
 
-replace github.com/ulikunitz/xz => github.com/ulikunitz/xz v0.5.17
+replace github.com/ulikunitz/xz => github.com/ulikunitz/xz v0.5.18
 
 replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.1.16
 
