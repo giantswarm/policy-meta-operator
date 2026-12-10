@@ -327,7 +327,7 @@ replace github.com/sigstore/timestamp-authority/v2 => github.com/sigstore/timest
 
 replace github.com/ulikunitz/xz => github.com/ulikunitz/xz v0.5.18
 
-replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.1.16
+replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.1.17
 
 replace go.mongodb.org/mongo-driver/v2 => go.mongodb.org/mongo-driver/v2 v2.10.1
 
