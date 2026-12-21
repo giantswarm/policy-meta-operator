@@ -340,7 +340,7 @@ replace go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp => go.
 
 replace go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp => go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
 
-replace golang.org/x/text => golang.org/x/text v0.44.0
+replace golang.org/x/text => golang.org/x/text v0.45.0
 
 replace oras.land/oras-go/v2 => oras.land/oras-go/v2 v2.7.0
 
