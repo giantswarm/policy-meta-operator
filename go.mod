@@ -316,7 +316,7 @@ replace github.com/go-git/go-billy/v5 => github.com/go-git/go-billy/v5 v5.9.2
 
 replace github.com/go-git/go-git/v5 => github.com/go-git/go-git/v5 v5.19.5
 
-replace github.com/jackc/pgx/v5 => github.com/jackc/pgx/v5 v5.13.0
+replace github.com/jackc/pgx/v5 => github.com/jackc/pgx/v5 v5.14.1
 
 replace github.com/klauspost/compress => github.com/klauspost/compress v1.21.0
 
