@@ -2,10 +2,11 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'chore: align files according to platform standards (#234)...'
-      sha: fdd44fe35bdc346c8b33c2e2c8d493a065e8faa8
+      commitTitle: 'fix: bump vulnerable dependencies and unblock the chart tests
+        (#258)...'
+      sha: e3bcbd3be9d692ab5e8a6ec92bcfd885a0a336f8
       tags:
-      - v0.1.21
+      - v0.1.22
     path: .
   path: helm/policy-meta-operator/templates/crds
 kind: LockConfig

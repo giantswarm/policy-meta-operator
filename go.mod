@@ -4,12 +4,12 @@ go 1.27.3
 
 require (
 	github.com/edgedb/edgedb-go v0.17.2
-	github.com/giantswarm/policy-api v0.1.21
+	github.com/giantswarm/policy-api v0.1.22
 	github.com/go-logr/logr v1.4.4
 	github.com/google/uuid v1.6.0
 	github.com/kyverno/kyverno v1.19.2
-	github.com/onsi/ginkgo/v2 v2.40.0
-	github.com/onsi/gomega v1.47.2
+	github.com/onsi/ginkgo/v2 v2.41.0
+	github.com/onsi/gomega v1.47.6
 	github.com/pingcap/errors v0.11.4
 	k8s.io/apimachinery v0.38.0
 	k8s.io/client-go v0.38.0
@@ -145,7 +145,7 @@ require (
 	github.com/google/go-containerregistry v0.22.1 // indirect
 	github.com/google/go-github/v88 v88.0.0 // indirect
 	github.com/google/go-querystring v1.2.0 // indirect
-	github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b // indirect
+	github.com/google/pprof v0.0.0-20261226191747-6a9d7e0fa8d5 // indirect
 	github.com/google/s2a-go v0.1.11 // indirect
 	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
 	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
@@ -307,7 +307,7 @@ replace github.com/cloudflare/circl v1.5.0 => github.com/cloudflare/circl v1.6.1
 
 replace github.com/sigstore/fulcio => github.com/sigstore/fulcio v1.10.2
 
-replace github.com/containerd/containerd/v2 => github.com/containerd/containerd/v2 v2.4.3
+replace github.com/containerd/containerd/v2 => github.com/containerd/containerd/v2 v2.4.4
 
 replace github.com/go-git/go-billy/v5 => github.com/go-git/go-billy/v5 v5.9.2
 
