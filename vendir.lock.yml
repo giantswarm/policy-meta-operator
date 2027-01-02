@@ -2,11 +2,11 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'fix: bump vulnerable dependencies and unblock the chart tests
-        (#258)...'
-      sha: e3bcbd3be9d692ab5e8a6ec92bcfd885a0a336f8
+      commitTitle: 'feat(chart): make the AutomatedException and PolicyManifest CRDs
+        optional, off by default (#260)...'
+      sha: b545b2fc51e2cbfb96b3cdfd89d12149649b1ebe
       tags:
-      - v0.1.22
+      - v1.1.0
     path: .
   path: helm/policy-meta-operator/templates/crds
 kind: LockConfig

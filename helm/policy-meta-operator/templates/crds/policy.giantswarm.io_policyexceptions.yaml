@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.14.0
+    controller-gen.kubebuilder.io/version: v0.16.5
   name: policyexceptions.policy.giantswarm.io
 spec:
   group: policy.giantswarm.io
@@ -60,13 +60,24 @@ spec:
                   type: string
                 type: array
               targets:
-                description: Targes defines the list of target workloads where the
-                  exceptions will be applied
+                description: |-
+                  Targes defines the list of target workloads where the exceptions will be applied.
+                  Every target lists at least one namespace, so a PolicyException never exempts a kind in
+                  every namespace.
                 items:
                   description: Target defines a resource to which a PolicyException
                     applies
                   properties:
                     kind:
+                      type: string
+                    match:
+                      default: Workload
+                      description: |-
+                        Match says what the target covers: Workload (default) or Exact. An empty value means
+                        Workload. Only PolicyException uses it; PolicyManifest and AutomatedException ignore it.
+                      enum:
+                      - Workload
+                      - Exact
                       type: string
                     names:
                       items:
@@ -74,7 +85,12 @@ spec:
                       type: array
                       x-kubernetes-list-type: atomic
                     namespaces:
+                      description: |-
+                        Namespaces the target covers. Each one names a namespace or is a pattern with * and ?, and
+                        has at least one other character: a pattern of only wildcards, or an empty value, is
+                        rejected, since it would cover every namespace.
                       items:
+                        pattern: '[^*?]'
                         type: string
                       type: array
                       x-kubernetes-list-type: atomic
@@ -84,6 +100,9 @@ spec:
                   - namespaces
                   type: object
                 type: array
+                x-kubernetes-validations:
+                - message: each target needs a namespace
+                  rule: self.all(t,size(t.namespaces)>0)
             required:
             - policies
             - targets
@@ -91,21 +110,16 @@ spec:
           status:
             description: |-
               PolicyExceptionStatus defines the observed state of PolicyException. kyverno-policy-operator
-              writes it.
+              writes it, except the Migrated condition, which exception-recommender writes. Both write with
+              server-side apply under their own field manager and send only the fields they own.
             properties:
               conditions:
-                description: Conditions are Ready, PoliciesResolved and TargetsTranslated.
+                description: |-
+                  Conditions are Ready, PoliciesResolved, TargetsTranslated and, for PolicyExceptions created
+                  by exception-recommender, Migrated.
                 items:
-                  description: "Condition contains details for one aspect of the current
-                    state of this API Resource.\n---\nThis struct is intended for
-                    direct use as an array at the field path .status.conditions.  For
-                    example,\n\n\n\ttype FooStatus struct{\n\t    // Represents the
-                    observations of a foo's current state.\n\t    // Known .status.conditions.type
-                    are: \"Available\", \"Progressing\", and \"Degraded\"\n\t    //
-                    +patchMergeKey=type\n\t    // +patchStrategy=merge\n\t    // +listType=map\n\t
-                    \   // +listMapKey=type\n\t    Conditions []metav1.Condition `json:\"conditions,omitempty\"
-                    patchStrategy:\"merge\" patchMergeKey:\"type\" protobuf:\"bytes,1,rep,name=conditions\"`\n\n\n\t
-                    \   // other fields\n\t}"
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
                   properties:
                     lastTransitionTime:
                       description: |-
@@ -146,12 +160,7 @@ spec:
                       - Unknown
                       type: string
                     type:
-                      description: |-
-                        type of condition in CamelCase or in foo.example.com/CamelCase.
-                        ---
-                        Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be
-                        useful (see .node.status.conditions), the ability to deconflict is important.
-                        The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt)
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
                       maxLength: 316
                       pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
                       type: string
